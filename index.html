@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ko" class="light-only">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="원주시장로교회 주차 안내 — 건물 뒷 주차장(무료)과 단계동 복개천 공영주차장(무료) 안내, 차량·도보 길 안내, 지도 링크">
+<title>원주시장로교회 주차안내</title>
+<style>
+/* 원주시장로교회 주차안내 — 홈페이지(wonju-church.oopy.io/intro) "3. 오시는 길"에 맞춘 모습.
+   실제 페이지에서 읽어 온 값: 바탕 #ffffff · 글자 #37352f · 콜아웃 #f1f1ef(모서리 12px, 안쪽 여백 16px) ·
+   강조 파랑 #0b6e99 · 강조 빨강 #e03e3e · 글꼴 ui-sans-serif/-apple-system/... · 링크 아래 0.05em 실선.
+   임베드판은 홈페이지 기본(라이트)에 맞추기 위해 html.light-only로 OS 다크 자동 전환을 끈다
+   (홈페이지의 다크 모드는 사이트 토글 방식이라 iframe 안에서는 바깥 테마를 알 수 없음). */
+*{box-sizing:border-box}
+:root{
+  color-scheme: light dark;
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --ink:#37352f;
+  --ink-2:rgba(55,53,47,.72);
+  --ink-3:rgba(55,53,47,.5);
+  --hair:rgba(55,53,47,.09);
+  --line:rgba(55,53,47,.16);
+  --link-line:rgba(55,53,47,.4);
+  --panel:#f1f1ef;
+  --panel-2:#e7e7e3;
+  --blue:#0b6e99;
+  --blue-deep:#0a5d82;
+  --blue-bg:#d3e5ef;
+  --red:#e03e3e;
+  --red-bg:#fdebeb;
+  --green:#0f7b6c;
+  --on-blue:#ffffff;
+  --shadow:0 1px 2px rgba(55,53,47,.1), 0 8px 24px rgba(55,53,47,.1);
+
+  /* 약도 색 — 홈페이지 팔레트(회색·파랑·빨강·초록·노랑)로 */
+  --m-ground:#f7f7f5;
+  --m-block:#ffffff;
+  --m-block-edge:#d3d1cb;
+  --m-road:#ffffff;
+  --m-road-edge:#c9c7c0;
+  --m-road-line:#e4e2dd;
+  --m-green:#dbeddb;
+  --m-green-2:#b4d9b6;
+  --m-water-edge:#7fb0c4;
+  --m-park:#d3e5ef;
+  --m-park-edge:#93bdd2;
+  --m-church:#0b6e99;
+  --m-church-ink:#ffffff;
+  --m-label:#37352f;
+  --m-halo:#f7f7f5;
+  --m-route:#d9730d;
+  --m-trail:#0b6e99;
+  --m-car:#ffffff;
+  --m-car-line:#37352f;
+  --m-figure:#0b6e99;
+  --m-figure-halo:#ffffff;
+  --m-bubble:#ffffff;
+  --m-bubble-line:#9b9a97;
+  --m-pin:#e03e3e;
+  --m-pulse:#e03e3e;
+  --pine:#0b6e99;
+  --clay:#e03e3e;
+  --gold:#cb912f;
+  --on-pine:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not(.light-only){
+    --bg:#2f3437;
+    --surface:#474e52;
+    --ink:rgba(255,255,255,.9);
+    --ink-2:rgba(255,255,255,.68);
+    --ink-3:rgba(255,255,255,.45);
+    --hair:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.16);
+    --link-line:rgba(255,255,255,.4);
+    --panel:#3c4144;
+    --panel-2:#464d51;
+    --blue:#5fb0dd;
+    --blue-deep:#7fc4e8;
+    --blue-bg:#2c4657;
+    --red:#ff7369;
+    --red-bg:#4a3234;
+    --green:#4dab9a;
+    --on-blue:#10222c;
+    --shadow:0 2px 4px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.4);
+
+    --m-ground:#2a2f32;
+    --m-block:#3a4043;
+    --m-block-edge:#4c5357;
+    --m-road:#43494d;
+    --m-road-edge:#565e62;
+    --m-road-line:#5f676b;
+    --m-green:#283a33;
+    --m-green-2:#3d5a4e;
+    --m-water-edge:#529cca;
+    --m-park:#2c3f4a;
+    --m-park-edge:#4b6d80;
+    --m-church:#3d82a8;
+    --m-church-ink:#ffffff;
+    --m-label:#e8e8e5;
+    --m-halo:#2a2f32;
+    --m-route:#ffa344;
+    --m-trail:#529cca;
+    --m-car:#eef0ef;
+    --m-car-line:#1e2326;
+    --m-figure:#529cca;
+    --m-figure-halo:#2a2f32;
+    --m-bubble:#3c4144;
+    --m-bubble-line:#8d9499;
+    --m-pin:#ff7369;
+    --m-pulse:#ff7369;
+    --pine:#529cca;
+    --clay:#ff7369;
+    --gold:#e0a651;
+    --on-pine:#10222c;
+  }
+}
+:root.light-only{color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 var(--font);
+  font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+}
+.page{max-width:708px;margin:0 auto;padding:20px 16px calc(30px + env(safe-area-inset-bottom,0px));}
+.embed .page{padding:12px 2px 8px}
+@media (min-width:760px){ .embed .page{padding-top:18px} }
+h1,h2,h3,p{margin:0}
+.ic{width:18px;height:18px;flex:none}
+
+/* 머리 (Pickle 미니앱) */
+.hero{display:grid;gap:8px;padding:4px 2px 16px}
+.brand{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.brand .pbadge{width:24px;height:24px;border-radius:6px;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;font-size:14px;font-weight:700;padding-bottom:1px}
+h1{font-size:clamp(30px,8.6vw,40px);line-height:1.2;font-weight:700;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.lede{font-size:16px;color:var(--ink-2);max-width:36em}
+.lede b{color:var(--blue);font-weight:600}
+.addr{display:flex;align-items:center;gap:6px;color:var(--ink-2);font-size:14px}
+.addr .ic{width:15px;height:15px;color:var(--blue)}
+
+/* 주차장 고르기 — Notion 세그먼트 컨트롤 모양(회색 홈에 흰 알약) */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;background:var(--panel);border-radius:10px}
+.tab{display:flex;align-items:center;gap:10px;min-height:56px;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:background .18s ease-out,color .18s ease-out,transform .12s ease-out}
+.tab:active{transform:scale(.98)}
+.tab .num{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(55,53,47,.08);color:var(--ink-2);display:grid;place-items:center;font-size:14px;font-weight:600}
+.tab .tt{display:block;font-size:15.5px;line-height:1.3;font-weight:600}
+.tab .ts{display:block;font-size:12.5px;line-height:1.35;color:var(--ink-2);margin-top:1px}
+.tab[aria-selected="true"]{background:var(--surface);box-shadow:0 0 0 1px var(--hair),0 1px 3px rgba(55,53,47,.12)}
+.tab[aria-selected="true"] .num{background:var(--blue);color:var(--on-blue)}
+.tab[aria-selected="true"] .ts{color:var(--ink-2)}
+
+/* 패널 */
+.panel{display:grid;gap:8px}
+.panel[hidden]{display:none}
+.mapwrap{position:relative;border-radius:10px;overflow:hidden;background:var(--m-ground);border:1px solid var(--hair)}
+.m-svg{display:block;width:100%;height:auto}
+.replay{position:absolute;top:10px;right:10px;min-height:44px;padding:0 12px 0 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:600 13px/1 var(--font);display:inline-flex;align-items:center;gap:5px;cursor:pointer;box-shadow:0 1px 2px rgba(55,53,47,.12);transition:transform .12s ease-out,background .15s ease-out}
+.replay:active{transform:scale(.96)}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.step{min-height:52px;border:1px solid var(--hair);border-radius:8px;background:var(--surface);color:var(--ink-2);font:600 13px/1.25 var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;cursor:pointer;transition:background .18s ease-out,color .18s ease-out,transform .12s ease-out}
+.step:active{transform:scale(.97)}
+.step .sn{font-size:13px;font-weight:700;color:var(--blue)}
+.step .sl{font-size:13px;font-weight:600}
+.step.on{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.step.on .sn{color:var(--on-blue);opacity:.75}
+
+.card{background:var(--panel);border-radius:12px;padding:16px 16px 12px;display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;min-height:26px;padding:1px 7px;border-radius:4px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:500}
+.chip.key{background:var(--blue-bg);color:var(--blue-deep);font-weight:600}
+.way{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start}
+.way .k{display:grid;place-items:center;min-height:26px;margin-top:1px;border-radius:4px;background:var(--blue-bg);color:var(--blue-deep);font-size:12.5px;font-weight:600}
+.way p{font-size:15px;line-height:1.55;color:var(--ink)}
+.way p small{display:block;color:var(--ink-2);font-size:13px;margin-top:1px}
+.way b{font-weight:600}
+.parkinfo{font-size:13px;color:var(--ink-2)}
+
+.maplinks{display:flex;flex-wrap:wrap;align-items:center;gap:0 1px;padding-top:8px;border-top:1px solid var(--hair)}
+.maplinks .ml{font-size:13px;color:var(--ink-2);margin-right:4px}
+.maplinks a{min-height:44px;padding:0 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:2px;transition:background .15s ease-out}
+.maplinks a span{border-bottom:.05em solid var(--link-line);opacity:.78}
+.maplinks a .ic{width:13px;height:13px;opacity:.6}
+.maplinks a:hover{background:rgba(55,53,47,.06)}
+.maplinks a:hover span{opacity:1}
+.maplinks .sep{color:var(--ink-3);font-size:13px;margin:0 1px}
+@media (max-width:520px){ .maplinks{gap:0 6px} .maplinks .sep{display:none} .maplinks a{padding:0 4px} }
+
+/* 예배 시간 (Pickle 미니앱 전용 — 홈페이지에는 '예배 안내' 쪽에 따로 있음) */
+.times{margin-top:14px;background:var(--panel);border-radius:12px;padding:16px 16px 8px}
+.times h2{font-size:20px;line-height:1.3;font-weight:600;margin-bottom:4px}
+.times dl{margin:0;display:grid}
+.times dl > div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;min-height:40px;border-top:1px solid var(--hair)}
+.times dl > div:first-child{border-top:0}
+.times dt{font-weight:600;font-size:15px}
+.times dd{margin:0;text-align:right;font-size:15px;color:var(--ink)}
+.times dd small{display:block;color:var(--ink-2);font-size:12.5px;font-weight:400}
+.times dl > div.special dt{color:var(--red)}
+.times dl > div.special dd{color:var(--red);font-weight:600}
+
+.realmap{background:var(--panel);border-radius:12px;padding:14px 14px 12px;display:grid;gap:6px}
+.realmap h3{font-size:17px;line-height:1.3;font-weight:600}
+.realmap .raddr{font-size:13px;color:var(--ink-2)}
+.realmap iframe{display:block;width:100%;height:220px;border:0;border-radius:8px;margin:4px 0;background:var(--surface)}
+.realmap .open{justify-self:start;min-height:44px;padding:0 12px;border-radius:7px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--hair)}
+
+/* 문의 · 안내 */
+.foot{margin-top:14px;padding:4px 2px 0;display:grid;gap:8px;color:var(--ink-2);font-size:13.5px}
+.foot .call{display:inline-flex;align-items:center;gap:6px;min-height:44px;justify-self:start;padding:0 14px 0 11px;border-radius:8px;background:var(--blue);color:var(--on-blue);text-decoration:none;font-weight:600;font-size:15px}
+.foot .call .ic{width:17px;height:17px}
+.foot a.plain{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:.05em solid var(--link-line);opacity:.8}
+.foot .fine{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.foot .fine a{color:inherit;text-decoration:none;border-bottom:.05em solid var(--link-line)}
+
+/* 넓은 화면: 여유가 있으면 폭만 조금 넓힌다 */
+@media (min-width:860px){
+  .app .page{max-width:760px;padding-top:30px}
+  .tabs{gap:6px}
+}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* ---- SVG 지도 글자·기호 ---- */
+.m-lb{font-family:var(--font);font-weight:600;fill:var(--m-label);paint-order:stroke;stroke:var(--m-halo);stroke-width:5px;stroke-linejoin:round;letter-spacing:-.01em}
+.m-sm{font-family:var(--font);font-weight:500;fill:var(--m-label);paint-order:stroke;stroke:var(--m-halo);stroke-width:4.5px;stroke-linejoin:round}
+.m-cap{font-family:var(--font);font-weight:400;fill:var(--ink-2)}
+.m-roadname{font-family:var(--font);font-weight:600;font-size:30px;fill:var(--m-label);letter-spacing:.28em;paint-order:stroke;stroke:var(--m-halo);stroke-width:4px;stroke-linejoin:round}
+.m-roadname-sm{font-size:26px;letter-spacing:.2em}
+.m-onchurch{fill:var(--m-church-ink);stroke:none}
+.m-p-t{font-family:var(--font);font-weight:700;fill:var(--on-pine)}
+.m-chip-t{font-family:var(--font);font-weight:600;fill:var(--on-blue)}
+
+.m-route{fill:none;stroke:var(--m-route);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.m-trail{fill:none;stroke:var(--m-trail);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 15}
+.m-pulse{opacity:0;transform-box:fill-box;transform-origin:center}
+.ended .m-pulse{animation:pulse 1.9s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.45);opacity:.95}100%{transform:scale(2.7);opacity:0}}
+@keyframes kick{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.js-bub-done .m-lb, .js-bub-ele .m-lb, .js-bub-pop .m-lb, .js-walk-chip .m-lb{stroke:none}
+.m-lb.m-onchurch{stroke:none}
+</style>
+</head>
+<body>
+<!-- 원주시장로교회 주차안내 단독 HTML(홈페이지 "3. 오시는 길" /embed용). GitHub Pages 등에 이 파일 하나만 올리거나, Notion(우피) 편집 화면에서 /embed 로 주소를 넣어 쓰세요. 외부 파일·스크립트를 불러오지 않습니다. -->
+<main class="page embed">
+  <div class="tabs" role="tablist" aria-label="주차장 선택">
+    <button type="button" class="tab" id="tab-back" role="tab" aria-selected="true" aria-controls="panel-back" data-lot="back">
+      <span class="num" aria-hidden="true">1</span>
+      <span><span class="tt">건물 뒷 주차장</span><span class="ts">건물 바로 뒤 · 도보 1~2분</span></span>
+    </button>
+    <button type="button" class="tab" id="tab-stream" role="tab" aria-selected="false" aria-controls="panel-stream" data-lot="stream" tabindex="-1">
+      <span class="num" aria-hidden="true">2</span>
+      <span><span class="tt">복개천 주차장</span><span class="ts">공영 무료 · 도보 약 8분</span></span>
+    </button>
+  </div>
+
+  <!-- ① 건물 뒷 주차장 -->
+  <section class="panel" id="panel-back" role="tabpanel" aria-labelledby="tab-back">
+    <div class="mapwrap">
+      <svg class="m-svg js-map" viewBox="0 0 1000 640" role="img" aria-label="약도: 원문로를 따라 단계사거리 방향에서 오다가 국일프라자를 지나 바로 오른쪽, 국일프라자와 해품달 부동산(핑키핑키) 건물 사이의 인도로 우회전해 인도를 가로질러 건물 뒤편 주차장에 주차한 뒤, 그 인도로 내려와 국일프라자 1층 출입구·엘리베이터로 4층 예배실에 도착하는 길">
+  <defs>
+    <path id="road-back" d="M -20 402 C 200 400 340 402 470 414 C 570 423 640 440 700 446 C 745 450 790 430 840 396 C 890 360 950 312 1020 262"/>
+    <clipPath id="clip-back"><rect x="0" y="0" width="1000" height="640"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-back)">
+    <rect x="0" y="0" width="1000" height="640" fill="var(--m-ground)"/>
+
+    <!-- 단지 · 상가 블록 -->
+    <rect x="24" y="54" width="158" height="176" rx="10" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="103" y="136" text-anchor="middle" class="m-sm" font-size="21">동보렉스</text>
+    <text x="103" y="163" text-anchor="middle" class="m-sm" font-size="19">4차 아파트</text>
+
+    <rect x="236" y="10" width="420" height="62" rx="10" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="446" y="50" text-anchor="middle" class="m-sm" font-size="23">동보렉스3차아파트</text>
+
+    <rect x="30" y="262" width="146" height="98" rx="10" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="103" y="302" text-anchor="middle" class="m-sm" font-size="19">청소년</text>
+    <text x="103" y="328" text-anchor="middle" class="m-sm" font-size="19">문화센터</text>
+
+    <rect x="236" y="148" width="126" height="104" rx="10" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="299" y="205" text-anchor="middle" class="m-sm" font-size="17">장가네붕장어</text>
+
+    <rect x="226" y="256" width="136" height="110" rx="10" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="294" y="306" text-anchor="middle" class="m-sm" font-size="19">해품달 부동산</text>
+    <text x="294" y="333" text-anchor="middle" class="m-sm" font-size="17">핑키핑키</text>
+
+    <rect x="652" y="262" width="110" height="100" rx="10" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="707" y="320" text-anchor="middle" class="m-sm" font-size="19">타이피카</text>
+
+    <!-- 건물 사이 인도(차량 진입로): 해품달 부동산(핑키핑키) ↔ 국일프라자 사이, 원문로 → 건물 뒤 주차장 -->
+    <rect x="366" y="224" width="36" height="158" fill="var(--m-road)"/>
+    <path d="M 366 382 L 366 228 M 402 382 L 402 228" fill="none" stroke="var(--m-road-edge)" stroke-width="3"/>
+
+    <!-- 건물 뒷 주차장 (국일프라자 바로 뒤·북쪽) -->
+    <rect x="402" y="112" width="240" height="114" rx="16" fill="var(--m-park)" stroke="var(--m-park-edge)" stroke-width="4"/>
+    <path d="M470 118L470 148M496 118L496 148M522 118L522 148M548 118L548 148M574 118L574 148M600 118L600 148M626 118L626 148M470 190L470 220M496 190L496 220M522 190L522 220M548 190L548 220M574 190L574 220M600 190L600 220M626 190L626 220" fill="none" stroke="var(--m-park-edge)" stroke-width="3" stroke-linecap="round"/>
+    <text x="517" y="102" text-anchor="middle" class="m-lb" font-size="32">건물 뒷 주차장</text>
+    <g transform="translate(610 139)">
+      <rect x="-31" y="-18" width="62" height="34" rx="17" fill="var(--pine)"/>
+      <text x="0" y="8" text-anchor="middle" class="m-chip-t" font-size="22">무료</text>
+    </g>
+    <g transform="translate(420 152)">
+      <rect x="-30" y="-30" width="60" height="60" rx="15" fill="var(--pine)"/>
+      <text x="0" y="17" text-anchor="middle" class="m-p-t" font-size="44">P</text>
+    </g>
+
+    <!-- 원문로 · 동보렉스 진입로(아파트 단지 방면 골목, 주차장 진입로 아님) -->
+    <path d="M -20 402 C 200 400 340 402 470 414 C 570 423 640 440 700 446 C 745 450 790 430 840 396 C 890 360 950 312 1020 262" fill="none" stroke="var(--m-road-edge)" stroke-width="78" stroke-linecap="round"/>
+    <path d="M -20 402 C 200 400 340 402 470 414 C 570 423 640 440 700 446 C 745 450 790 430 840 396 C 890 360 950 312 1020 262" fill="none" stroke="var(--m-road)" stroke-width="66" stroke-linecap="round"/>
+    <path d="M -20 402 C 200 400 340 402 470 414 C 570 423 640 440 700 446 C 745 450 790 430 840 396 C 890 360 950 312 1020 262" fill="none" stroke="var(--m-road-line)" stroke-width="4" stroke-dasharray="18 18" stroke-linecap="round"/>
+
+    <path d="M 205 406 C 202 350 198 296 200 244 C 202 190 206 120 212 30" fill="none" stroke="var(--m-road-edge)" stroke-width="42" stroke-linecap="round"/>
+    <path d="M 205 406 C 202 350 198 296 200 244 C 202 190 206 120 212 30" fill="none" stroke="var(--m-road)" stroke-width="34" stroke-linecap="round"/>
+
+    <!-- 원문로137번길 (원문로 남쪽으로) -->
+    <path d="M 750 468 C 748 520 746 580 745 640" fill="none" stroke="var(--m-road-edge)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 750 468 C 748 520 746 580 745 640" fill="none" stroke="var(--m-road)" stroke-width="26" stroke-linecap="round"/>
+
+    <!-- 횡단보도 (원문로137번길 교차로 서쪽) -->
+    <g opacity=".75">
+      <rect x="702" y="408" width="38" height="8" rx="2" fill="var(--gold)"/>
+      <rect x="702" y="424" width="38" height="8" rx="2" fill="var(--gold)"/>
+      <rect x="702" y="440" width="38" height="8" rx="2" fill="var(--gold)"/>
+      <rect x="702" y="456" width="38" height="8" rx="2" fill="var(--gold)"/>
+      <rect x="702" y="472" width="38" height="8" rx="2" fill="var(--gold)"/>
+    </g>
+
+    <!-- 국일프라자 (교회) -->
+    <rect x="402" y="232" width="240" height="128" rx="16" fill="var(--m-church)"/>
+    <g transform="translate(434 262)">
+      <rect x="-7" y="-17" width="14" height="34" rx="3" fill="var(--gold)"/>
+      <rect x="-17" y="-7" width="34" height="14" rx="3" fill="var(--gold)"/>
+    </g>
+    <text x="548" y="283" text-anchor="middle" class="m-lb m-onchurch" font-size="34">국일프라자</text>
+    <text x="530" y="310" text-anchor="middle" class="m-sm m-onchurch" font-size="21">원주시장로교회 · 4층</text>
+    <rect x="506" y="346" width="28" height="14" rx="4" fill="var(--gold)"/>
+    <text x="520" y="400" text-anchor="middle" class="m-sm" font-size="21">1층 출입구</text>
+
+    <!-- 길 건너편 (원문로 남쪽) -->
+    <rect x="420" y="515" width="115" height="75" rx="10" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="477" y="560" text-anchor="middle" class="m-sm" font-size="20">GS칼텍스</text>
+    <rect x="768" y="505" width="130" height="80" rx="10" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="833" y="555" text-anchor="middle" class="m-sm" font-size="28">정병원</text>
+
+    <!-- 주행 경로(자동 그리기) -->
+    <path class="m-route js-route" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1" d=""/>
+    <path class="m-trail js-trail" d=""/>
+
+    <!-- 길 이름 (경로·흔적 위에 얹어 글자가 가리지 않게) -->
+    <text class="m-roadname"><textPath href="#road-back" startOffset="5%">원문로</textPath></text>
+    <text x="199" y="292" text-anchor="middle" class="m-sm" font-size="21" transform="rotate(-87 199 292)">동보렉스 진입로</text>
+    <text x="376" y="300" text-anchor="middle" class="m-sm" font-size="15" transform="rotate(-90 376 300)">인도</text>
+    <text x="986" y="230" text-anchor="end" class="m-sm" font-size="24">단계사거리 ↗</text>
+    <text x="24" y="528" class="m-sm" font-size="24">← 문막 방향</text>
+
+    <!-- 도착 핀 -->
+    <g class="js-pin" transform="translate(520 234)">
+      <circle class="m-pulse js-pulse" cx="0" cy="0" r="16" fill="none" stroke="var(--m-pin)" stroke-width="5"/>
+      <path d="M0 0C-15-20-27-33-27-51a27 27 0 0 1 54 0C27-33 15-20 0 0Z" fill="var(--m-pin)" stroke="var(--m-halo)" stroke-width="4"/>
+      <circle cx="0" cy="-51" r="10" fill="var(--m-halo)"/>
+    </g>
+
+    <!-- 차 -->
+    <g class="js-car-g" transform="translate(1035 252)" opacity="0">
+      <g class="js-car-rot">
+        <g transform="scale(1.5)">
+          <rect x="-27" y="-13" width="54" height="26" rx="9" fill="var(--m-car)" stroke="var(--m-car-line)" stroke-width="3"/>
+          <rect x="-4" y="-9" width="16" height="18" rx="3" fill="var(--m-car-line)"/>
+          <rect x="-19" y="-7" width="9" height="14" rx="2" fill="var(--m-car-line)" opacity=".45"/>
+          <rect x="-3" y="-24" width="5" height="12" rx="1.5" fill="var(--gold)" transform="rotate(0)"/>
+          <rect x="-7" y="-20" width="13" height="4.5" rx="1.5" fill="var(--gold)"/>
+          <circle cx="24" cy="-7" r="3.2" fill="var(--gold)"/>
+          <circle cx="24" cy="7" r="3.2" fill="var(--gold)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 걷는 사람 -->
+    <g class="js-man" opacity="0" transform="translate(476 182)">
+      <g class="js-man-f">
+        <g class="js-wa">
+          <circle cx="0" cy="-31" r="8" fill="var(--m-figure)" stroke="var(--m-figure-halo)" stroke-width="4"/>
+          <path d="M0-21-2 0M0-16-10-6M0-16 9-9M-2 0-11 18M-2 0 8 17" fill="none" stroke="var(--m-figure-halo)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M0-21-2 0M0-16-10-6M0-16 9-9M-2 0-11 18M-2 0 8 17" fill="none" stroke="var(--m-figure)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="js-wb" style="display:none">
+          <circle cx="0" cy="-31" r="8" fill="var(--m-figure)" stroke="var(--m-figure-halo)" stroke-width="4"/>
+          <path d="M0-21-2 0M0-16 8-6M0-16-8-9M-2 0 6 18M-2 0-7 17" fill="none" stroke="var(--m-figure-halo)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M0-21-2 0M0-16 8-6M0-16-8-9M-2 0 6 18M-2 0-7 17" fill="none" stroke="var(--m-figure)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 말풍선: 하차 -->
+    <g class="js-bub-pop" opacity="0" transform="translate(476 178)">
+      <g transform="translate(0 -86)">
+        <rect x="-52" y="-27" width="104" height="46" rx="23" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4"/>
+        <path d="M-9 17 0 31 9 17Z" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="-10" y="12" width="20" height="8" fill="var(--m-bubble)"/>
+        <text x="0" y="6" text-anchor="middle" class="m-lb" font-size="28">하차</text>
+      </g>
+    </g>
+
+    <!-- 말풍선: 엘리베이터 / 도착 -->
+    <g class="js-bub-ele" opacity="0" transform="translate(505 480)">
+      <rect x="-192" y="-29" width="384" height="58" rx="29" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4"/>
+      <text x="0" y="9" text-anchor="middle" class="m-lb" font-size="26">1층 엘리베이터 → 4층 예배실</text>
+    </g>
+    <g class="js-bub-done" opacity="0" transform="translate(505 480)">
+      <rect x="-166" y="-29" width="332" height="58" rx="29" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4"/>
+      <circle cx="-126" cy="0" r="14" fill="var(--pine)"/>
+      <path d="M-133 0 l5 5 l11 -11" fill="none" stroke="var(--m-bubble)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="9" text-anchor="middle" class="m-lb" font-size="27">4층 예배실 도착!</text>
+    </g>
+
+    <text x="18" y="626" class="m-cap" font-size="20">약도 · 실제 거리와 다를 수 있습니다</text>
+  </g>
+</svg>
+      <button type="button" class="replay js-play" aria-label="자동 재생 일시정지"><svg class="ic js-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg><svg class="ic js-ic-play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></svg><span class="js-play-label">일시정지</span></button>
+    </div>
+    <ol class="steps js-steps" aria-label="이동 단계 (누르면 그 단계에서 멈춰 보여 줍니다)">
+      <li style="display:contents"><button type="button" class="step" data-stage="0"><span class="sn">1</span><span class="sl">진입</span></button></li>
+      <li style="display:contents"><button type="button" class="step" data-stage="1"><span class="sn">2</span><span class="sl">주차 후 하차</span></button></li>
+      <li style="display:contents"><button type="button" class="step" data-stage="2"><span class="sn">3</span><span class="sl">4층 예배실로</span></button></li>
+    </ol>
+
+    <div class="card">
+      <div class="chips"><span class="chip key">무료</span><span class="chip">교회 건물 바로 뒤</span><span class="chip">건물 사이 인도로 진입</span><span class="chip">도보 약 1~2분</span></div>
+      <div class="way"><span class="k">차량</span><p>단계사거리에서 문막 방향으로 약 350m 오다가 <b>국일프라자(교회)를 지나 바로 오른쪽, 국일프라자와 해품달 부동산(핑키핑키) 건물 사이의 인도</b>로 우회전 → 인도를 가로질러 건물 옆을 따라 뒤편으로 들어가면 <b>건물 뒤 주차장</b>입니다. (동보렉스 진입로 골목은 아파트 방면이라 주차장 진입로가 아닙니다.)</p></div>
+      <div class="way"><span class="k">도보</span><p>주차한 자리에서 건물 옆 인도를 따라 원문로 쪽으로 내려와 왼쪽(국일프라자 쪽)으로 조금 걸으면 <b>1층 출입구</b> → 엘리베이터를 타고 <b>4층 예배실</b>까지 약 1~2분.</p></div>
+      <div class="maplinks" aria-label="지도 링크">
+        <span class="ml">지도 링크:</span>
+        <a href="https://place.map.kakao.com/32905156" target="_blank" rel="noopener"><span>카카오맵</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="sep" aria-hidden="true">|</span>
+        <a href="https://map.naver.com/p/search/%EC%9B%90%EC%A3%BC%EC%8B%9C%EC%9E%A5%EB%A1%9C%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener"><span>네이버 지도</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="sep" aria-hidden="true">|</span>
+        <a href="https://tmap.life/d7b14788" target="_blank" rel="noopener"><span>티맵</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <!-- ② 복개천 주차장 -->
+  <section class="panel" id="panel-stream" role="tabpanel" aria-labelledby="tab-stream" hidden>
+    <div class="mapwrap">
+      <svg class="m-svg js-map" viewBox="0 0 1000 760" role="img" aria-label="약도: 단계사거리에서 북원로를 따라 남쪽으로 내려와 모래내길로 우회전, 골목으로 들어가 복개천 주차장에 주차한 뒤, 모래내길과 원문로137번길을 따라 원문로 횡단보도를 건너 국일프라자 4층 예배실까지 걸어가는 길">
+  <defs>
+    <path id="road-main2" d="M -20 185 C 120 190 250 200 380 222 C 470 237 540 255 590 258 C 640 260 690 240 740 205 C 790 170 850 120 910 70"/>
+    <path id="road-buk2" d="M 880 88 C 892 180 900 320 892 470 C 888 540 884 640 882 780"/>
+    <path id="road-buk2t" d="M 899 88 C 911 180 919 320 911 470 C 907 540 903 640 901 780"/>
+    <path id="road-morae2" d="M 300 444 C 340 445 390 446 430 447 C 480 448 540 452 600 456 C 700 462 800 468 894 472"/>
+    <path id="road-1372" d="M 410 236 C 416 320 424 390 428 452"/>
+    <clipPath id="clip-stream"><rect x="0" y="0" width="1000" height="760"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-stream)">
+    <rect x="0" y="0" width="1000" height="760" fill="var(--m-ground)"/>
+
+    <!-- 복개천 공원 (북원로 동편) -->
+    <rect x="928" y="60" width="70" height="700" rx="24" fill="var(--m-green)"/>
+    <circle cx="962" cy="180" r="12" fill="var(--m-green-2)"/><circle cx="970" cy="300" r="10" fill="var(--m-green-2)"/>
+    <circle cx="955" cy="430" r="12" fill="var(--m-green-2)"/><circle cx="968" cy="560" r="11" fill="var(--m-green-2)"/>
+    <circle cx="958" cy="660" r="12" fill="var(--m-green-2)"/>
+
+    <!-- 복개천 주차장 (북원로 서편, 모래내길 남쪽) -->
+    <rect x="812" y="484" width="60" height="236" rx="14" fill="var(--m-park)" stroke="var(--m-park-edge)" stroke-width="4"/>
+    <path d="M816 506L852 506M816 530L852 530M816 554L852 554M816 578L852 578M816 602L852 602M816 626L852 626M816 650L852 650M816 674L852 674M816 698L852 698M840 506L868 506M840 530L868 530M840 554L868 554M840 578L868 578M840 602L868 602M840 626L868 626M840 650L868 650M840 674L868 674M840 698L868 698" fill="none" stroke="var(--m-park-edge)" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(842 516)">
+      <rect x="-24" y="-24" width="48" height="48" rx="13" fill="var(--pine)"/>
+      <text x="0" y="13" text-anchor="middle" class="m-p-t" font-size="35">P</text>
+    </g>
+    <text x="652" y="545" text-anchor="middle" class="m-lb" font-size="30">복개천 주차장</text>
+    <text x="652" y="577" text-anchor="middle" class="m-sm" font-size="20">무료 · 24시간 · 공영</text>
+
+    <!-- 건물 블록 -->
+    <rect x="392" y="474" width="88" height="44" rx="8" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="436" y="502" text-anchor="middle" class="m-sm" font-size="17">나현아트빌</text>
+
+    <rect x="120" y="252" width="96" height="48" rx="8" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="168" y="282" text-anchor="middle" class="m-sm" font-size="18">GS칼텍스</text>
+
+    <rect x="262" y="292" width="100" height="50" rx="8" fill="var(--m-block)" stroke="var(--m-block-edge)" stroke-width="3"/>
+    <text x="312" y="323" text-anchor="middle" class="m-sm" font-size="22">정병원</text>
+
+    <!-- 도로 -->
+    <path d="M -20 185 C 120 190 250 200 380 222 C 470 237 540 255 590 258 C 640 260 690 240 740 205 C 790 170 850 120 910 70" fill="none" stroke="var(--m-road-edge)" stroke-width="64" stroke-linecap="round"/>
+    <path d="M -20 185 C 120 190 250 200 380 222 C 470 237 540 255 590 258 C 640 260 690 240 740 205 C 790 170 850 120 910 70" fill="none" stroke="var(--m-road)" stroke-width="54" stroke-linecap="round"/>
+    <path d="M -20 185 C 120 190 250 200 380 222 C 470 237 540 255 590 258 C 640 260 690 240 740 205 C 790 170 850 120 910 70" fill="none" stroke="var(--m-road-line)" stroke-width="3.5" stroke-dasharray="16 16" stroke-linecap="round"/>
+
+    <path d="M 880 88 C 892 180 900 320 892 470 C 888 540 884 640 882 780" fill="none" stroke="var(--m-road-edge)" stroke-width="60" stroke-linecap="round"/>
+    <path d="M 880 88 C 892 180 900 320 892 470 C 888 540 884 640 882 780" fill="none" stroke="var(--m-road)" stroke-width="50" stroke-linecap="round"/>
+
+    <path d="M 300 444 C 340 445 390 446 430 447 C 480 448 540 452 600 456 C 700 462 800 468 894 472" fill="none" stroke="var(--m-road-edge)" stroke-width="30" stroke-linecap="round"/>
+    <path d="M 300 444 C 340 445 390 446 430 447 C 480 448 540 452 600 456 C 700 462 800 468 894 472" fill="none" stroke="var(--m-road)" stroke-width="22" stroke-linecap="round"/>
+
+    <path d="M 410 236 C 416 320 424 390 428 452" fill="none" stroke="var(--m-road-edge)" stroke-width="32" stroke-linecap="round"/>
+    <path d="M 410 236 C 416 320 424 390 428 452" fill="none" stroke="var(--m-road)" stroke-width="24" stroke-linecap="round"/>
+
+    <!-- 횡단보도 (원문로, 원문로137번길 교차로 서편) -->
+    <g class="js-cross" opacity=".55" fill="var(--gold)">
+      <rect x="384" y="202" width="38" height="7" rx="2" fill="var(--gold)"/>
+      <rect x="384" y="216" width="38" height="7" rx="2" fill="var(--gold)"/>
+      <rect x="384" y="230" width="38" height="7" rx="2" fill="var(--gold)"/>
+      <rect x="384" y="244" width="38" height="7" rx="2" fill="var(--gold)"/>
+      <rect x="384" y="258" width="38" height="7" rx="2" fill="var(--gold)"/>
+    </g>
+
+    <!-- 국일프라자 (교회) -->
+    <rect x="52" y="66" width="180" height="86" rx="14" fill="var(--m-church)"/>
+    <g transform="translate(74 90)">
+      <rect x="-6" y="-14" width="12" height="28" rx="3" fill="var(--gold)"/>
+      <rect x="-14" y="-6" width="28" height="12" rx="3" fill="var(--gold)"/>
+    </g>
+    <text x="152" y="106" text-anchor="middle" class="m-lb m-onchurch" font-size="25">국일프라자</text>
+    <text x="150" y="132" text-anchor="middle" class="m-sm m-onchurch" font-size="16">원주시장로교회 4층</text>
+    <rect x="134" y="143" width="24" height="9" rx="3" fill="var(--gold)"/>
+
+    <!-- 주행 경로 · 도보 흔적 -->
+    <path class="m-route js-route" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1" d=""/>
+    <path class="m-trail js-trail" d=""/>
+
+    <!-- 길 이름 (경로·흔적 위에 얹어 글자가 가리지 않게) -->
+    <text class="m-roadname m-roadname-sm"><textPath href="#road-main2" startOffset="4%">원문로</textPath></text>
+    <text class="m-roadname m-roadname-sm"><textPath href="#road-main2" startOffset="58%">원문로</textPath></text>
+    <text x="908" y="292" text-anchor="middle" class="m-roadname m-roadname-sm" style="writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.12em">북원로</text>
+    <text x="908" y="610" text-anchor="middle" class="m-roadname m-roadname-sm" style="writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.12em">북원로</text>
+    <text class="m-roadname m-roadname-sm"><textPath href="#road-morae2" startOffset="45%">모래내길</textPath></text>
+    <text class="m-roadname m-roadname-sm"><textPath href="#road-1372" startOffset="22%">원문로137번길</textPath></text>
+
+    <text x="646" y="106" text-anchor="end" class="m-sm" font-size="24">단계사거리 ↗</text>
+    <circle cx="880" cy="88" r="7" fill="var(--clay)"/>
+    <text x="868" y="748" text-anchor="end" class="m-sm" font-size="20">↓ 시외·고속버스터미널 방면</text>
+    <text x="962" y="420" text-anchor="middle" class="m-sm" font-size="17" style="writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.1em">복개천 공원</text>
+
+    <!-- 도착 핀 -->
+    <g class="js-pin" transform="translate(142 68)">
+      <circle class="m-pulse js-pulse" cx="0" cy="0" r="15" fill="none" stroke="var(--m-pin)" stroke-width="5"/>
+      <path d="M0 0C-13-18-24-30-24-46a24 24 0 0 1 48 0C24-30 13-18 0 0Z" fill="var(--m-pin)" stroke="var(--m-halo)" stroke-width="4"/>
+      <circle cx="0" cy="-46" r="9" fill="var(--m-halo)"/>
+    </g>
+
+    <!-- 차 -->
+    <g class="js-car-g" transform="translate(905 8)" opacity="0">
+      <g class="js-car-rot">
+        <g transform="scale(1.4)">
+          <rect x="-27" y="-13" width="54" height="26" rx="9" fill="var(--m-car)" stroke="var(--m-car-line)" stroke-width="3"/>
+          <rect x="-4" y="-9" width="16" height="18" rx="3" fill="var(--m-car-line)"/>
+          <rect x="-19" y="-7" width="9" height="14" rx="2" fill="var(--m-car-line)" opacity=".45"/>
+          <rect x="-3" y="-24" width="5" height="12" rx="1.5" fill="var(--gold)"/>
+          <rect x="-7" y="-20" width="13" height="4.5" rx="1.5" fill="var(--gold)"/>
+          <circle cx="24" cy="-7" r="3.2" fill="var(--gold)"/>
+          <circle cx="24" cy="7" r="3.2" fill="var(--gold)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 걷는 사람 -->
+    <g class="js-man" opacity="0" transform="translate(800 618)">
+      <g class="js-man-f">
+        <g class="js-wa">
+          <circle cx="0" cy="-31" r="8" fill="var(--m-figure)" stroke="var(--m-figure-halo)" stroke-width="4"/>
+          <path d="M0-21-2 0M0-16-10-6M0-16 9-9M-2 0-11 18M-2 0 8 17" fill="none" stroke="var(--m-figure-halo)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M0-21-2 0M0-16-10-6M0-16 9-9M-2 0-11 18M-2 0 8 17" fill="none" stroke="var(--m-figure)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="js-wb" style="display:none">
+          <circle cx="0" cy="-31" r="8" fill="var(--m-figure)" stroke="var(--m-figure-halo)" stroke-width="4"/>
+          <path d="M0-21-2 0M0-16 8-6M0-16-8-9M-2 0 6 18M-2 0-7 17" fill="none" stroke="var(--m-figure-halo)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M0-21-2 0M0-16 8-6M0-16-8-9M-2 0 6 18M-2 0-7 17" fill="none" stroke="var(--m-figure)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 말풍선: 하차 -->
+    <g class="js-bub-pop" opacity="0" transform="translate(800 614)">
+      <g transform="translate(0 -86)">
+        <rect x="-52" y="-27" width="104" height="46" rx="23" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4"/>
+        <path d="M-9 17 0 31 9 17Z" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="-10" y="12" width="20" height="8" fill="var(--m-bubble)"/>
+        <text x="0" y="6" text-anchor="middle" class="m-lb" font-size="28">하차</text>
+      </g>
+    </g>
+
+    <!-- 도보 시간 칩 -->
+    <g class="js-walk-chip" opacity="0" transform="translate(560 420)">
+      <rect x="-105" y="-22" width="210" height="44" rx="22" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="3.5"/>
+      <text x="0" y="8" text-anchor="middle" class="m-lb" font-size="22">도보 약 8분 · 450m</text>
+    </g>
+
+    <!-- 말풍선: 엘리베이터 / 도착 (교회 위 빈 자리) -->
+    <g class="js-bub-ele" opacity="0" transform="translate(430 44)">
+      <rect x="-192" y="-29" width="384" height="58" rx="29" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4"/>
+      <path d="M-160 26 L-196 62 L-128 28 Z" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="-168" y="18" width="42" height="10" fill="var(--m-bubble)"/>
+      <text x="0" y="9" text-anchor="middle" class="m-lb" font-size="26">1층 엘리베이터 → 4층 예배실</text>
+    </g>
+    <g class="js-bub-done" opacity="0" transform="translate(430 44)">
+      <rect x="-166" y="-29" width="332" height="58" rx="29" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4"/>
+      <path d="M-150 26 L-186 62 L-118 28 Z" fill="var(--m-bubble)" stroke="var(--m-bubble-line)" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="-158" y="18" width="42" height="10" fill="var(--m-bubble)"/>
+      <circle cx="-126" cy="0" r="14" fill="var(--pine)"/>
+      <path d="M-133 0 l5 5 l11 -11" fill="none" stroke="var(--m-bubble)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="9" text-anchor="middle" class="m-lb" font-size="27">4층 예배실 도착!</text>
+    </g>
+
+    <text x="16" y="746" class="m-cap" font-size="20">약도 · 실제 거리와 다를 수 있습니다</text>
+  </g>
+</svg>
+      <button type="button" class="replay js-play" aria-label="자동 재생 일시정지"><svg class="ic js-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg><svg class="ic js-ic-play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></svg><span class="js-play-label">일시정지</span></button>
+    </div>
+    <ol class="steps js-steps" aria-label="이동 단계 (누르면 그 단계에서 멈춰 보여 줍니다)">
+      <li style="display:contents"><button type="button" class="step" data-stage="0"><span class="sn">1</span><span class="sl">진입</span></button></li>
+      <li style="display:contents"><button type="button" class="step" data-stage="1"><span class="sn">2</span><span class="sl">주차 후 하차</span></button></li>
+      <li style="display:contents"><button type="button" class="step" data-stage="2"><span class="sn">3</span><span class="sl">4층 예배실로</span></button></li>
+    </ol>
+
+    <div class="card">
+      <div class="chips"><span class="chip key">무료</span><span class="chip">24시간</span><span class="chip">공영주차장</span><span class="chip">도보 약 8분</span></div>
+      <div class="way"><span class="k">차량</span><p>단계사거리에서 시외·고속버스터미널 방면(아래쪽)으로 우회전해 북원로를 따라 약 230m 내려온 뒤, <b>모래내길 방향으로 우회전</b> → 약 40m 앞 왼쪽 길로 들어가면 복개천 주차장입니다.</p></div>
+      <div class="way"><span class="k">도보</span><p>주차장에서 북원로를 따라 약 40m 올라와 모래내길로 좌회전 → 약 160m 직진(나현아트빌) → 원문로137번길로 우회전하여 약 160m → <b>횡단보도</b>를 건너 왼쪽으로 약 95m → 국일프라자 <b>1층 출입구</b> → 엘리베이터를 타고 <b>4층 예배실</b>까지 약 450m · 도보 약 8분.</p></div>
+      <p class="parkinfo">단계동 복개천 주차장 · 강원특별자치도 원주시 단계동 1075-3 (북원로 서편 · 모래내길 남쪽, 약 197면)</p>
+      <div class="maplinks" aria-label="지도 링크">
+        <span class="ml">지도 링크:</span>
+        <a href="https://place.map.kakao.com/1913789932" target="_blank" rel="noopener"><span>카카오맵</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="sep" aria-hidden="true">|</span>
+        <a href="https://map.naver.com/p/search/%EB%8B%A8%EA%B3%84%EB%8F%99%20%EB%B3%B5%EA%B0%9C%EC%B2%9C%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener"><span>네이버 지도</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="sep" aria-hidden="true">|</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=37.354044,127.934939" target="_blank" rel="noopener"><span>구글 지도</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <footer class="foot">
+    <p class="fine">☎ <a href="tel:050713590031">0507-1359-0031</a> · 위치·주차 정보는 2026년 12월 기준이며, 현장 상황에 따라 주차 공간이 다를 수 있습니다.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ease = function(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
+  var cl = function(x,a,b){ return Math.min(1, Math.max(0, (x-a)/(b-a))); };
+  function cr(p){
+    var d='M'+p[0][0]+' '+p[0][1];
+    for(var i=0;i<p.length-1;i++){
+      var a=p[i-1]||p[i], b=p[i], c=p[i+1], e=p[i+2]||c;
+      d+=' C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '
+            +(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0]+' '+c[1];
+    }
+    return d;
+  }
+
+  /* ---- 각 장면의 경로와 시간표 ---- */
+  var CONF = {
+    back: {
+      /* 단계사거리 쪽(오른쪽 위)에서 원문로를 따라 내려와, 국일프라자를 지나 바로 오른쪽(국일프라자와 해품달 부동산·핑키핑키 건물 사이의 인도)으로 들어가
+         인도를 가로질러 건물 서쪽 옆을 따라 올라간 뒤 오른쪽(동쪽)으로 꺾어 건물 뒤편 주차장에 주차.
+         도보는 그 인도를 되돌아 내려와 원문로 쪽에서 왼쪽(국일프라자 1층 출입구)으로. */
+      car: [[1035,252],[975,300],[925,337],[875,372],[835,398],[790,426],[745,443],[700,448],
+            [640,441],[570,429],[500,417],[455,411],[425,406],[404,394],[395,372],[392,340],
+            [392,300],[392,262],[394,240],[404,222],[426,206],[454,191],[476,182]],
+      walk: [[476,182],[452,192],[428,205],[406,222],[394,244],[392,280],[392,320],
+             [393,356],[398,378],[414,382],[450,379],[488,374],[510,368],[520,360]],
+      carStart: 0.25, carEnd: 3.5, pop: 3.5, walkStart: 4.5, walkEnd: 6.6, elevMid: 7.1, total: 8.4,
+      seek: [0, 4.0, 8.4],
+      cross: {a:1, b:1}
+    },
+    stream: {
+      /* 단계사거리에서 북원로를 따라 남쪽(아래)으로 내려와 모래내길로 우회전, 약 40m 앞 왼쪽 길로 들어가
+         복개천 주차장에 주차. 도보는 북원로 쪽으로 올라와 모래내길 → 원문로137번길 → 원문로 횡단보도 → 서쪽으로 국일프라자. */
+      car: [[905,8],[895,70],[890,140],[890,220],[893,300],[894,380],[891,445],[889,470],
+            [872,471],[846,470],[818,469],[800,468],[794,480],[790,505],[788,540],[789,575],[793,605],[800,618]],
+      walk: [[800,618],[796,590],[793,555],[791,520],[792,492],[797,476],[770,466],[730,460],
+             [690,456],[640,452],[590,449],[540,446],[490,443],[448,441],[432,440],
+             [430,420],[427,390],[424,360],[421,330],[418,300],[416,275],[410,255],[404,234],
+             [398,212],[380,203],[350,196],[320,189],[290,184],[260,177],[220,171],[185,165],[160,158],[148,152]],
+      carStart: 0.25, carEnd: 4.2, pop: 4.2, walkStart: 5.1, walkEnd: 8.8, elevMid: 9.3, total: 10.3,
+      seek: [0, 4.8, 10.3],
+      cross: {f: 0.72, w: 0.03}
+    }
+  };
+  var HOLD = 3.0; /* 마지막 단계(4층 예배실 도착) 화면에 머무는 시간(초) */
+
+  function Scene(key, panel){
+    var cfg = CONF[key];
+    var svg = panel.querySelector('svg.js-map');
+    if(!svg) return null;
+    var q = function(s){ return svg.querySelector(s); };
+    var carG=q('.js-car-g'), carRot=q('.js-car-rot'), carPath=q('.js-route'), trail=q('.js-trail'),
+        man=q('.js-man'), manF=q('.js-man-f'), wa=q('.js-wa'), wb=q('.js-wb'),
+        bubPop=q('.js-bub-pop'), bubEle=q('.js-bub-ele'), bubDone=q('.js-bub-done'),
+        chip=q('.js-walk-chip'), pin=q('.js-pin'), cross=q('.js-cross'),
+        steps = Array.prototype.slice.call(panel.querySelectorAll('.step')),
+        playBtn = panel.querySelector('.js-play');
+
+    var ref = document.createElementNS(NS,'path');
+    ref.setAttribute('fill','none'); ref.setAttribute('stroke','none');
+    svg.appendChild(ref);
+    var Lc=0, Lw=0, ready=false, raf=0, t0=0, started=false, playing=false, pausedT=0;
+    var LOOP = cfg.total + HOLD; /* 한 바퀴: 1 → 2 → 3(도착) → 3초 머묾 → 다시 1 … 무한 반복 */
+    var pinBase = pin.getAttribute('transform');
+    var pinM = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/.exec(pinBase) || [0,0,0];
+    var pinX = parseFloat(pinM[1]), pinY = parseFloat(pinM[2]);
+
+    function ensure(){
+      if(ready) return;
+      carPath.setAttribute('d', cr(cfg.car));
+      ref.setAttribute('d', cr(cfg.walk));
+      Lc = carPath.getTotalLength(); Lw = ref.getTotalLength();
+      var p0 = ref.getPointAtLength(0);
+      bubPop.setAttribute('transform', 'translate(' + p0.x.toFixed(1) + ' ' + (p0.y - 4).toFixed(1) + ')');
+      ready = true;
+    }
+    function pt(path, L, p){ return path.getPointAtLength(Math.max(0, Math.min(L, L*p))); }
+    function upto(p){
+      if(p<=0) return 'M0 0';
+      var n = Math.max(2, Math.round(90*p)), a=[];
+      for(var i=0;i<=n;i++){ var v=pt(ref, Lw, p*i/n); a.push(v.x.toFixed(1)+' '+v.y.toFixed(1)); }
+      return 'M'+a.join(' L');
+    }
+
+    function draw(t){
+      ensure();
+      var pcar = ease(cl(t, cfg.carStart, cfg.carEnd));
+      var pwk  = ease(cl(t, cfg.walkStart, cfg.walkEnd));
+      var q0 = pt(carPath, Lc, pcar), f = pt(carPath, Lc, pcar+.004), b = pt(carPath, Lc, pcar-.004);
+      carG.setAttribute('transform', 'translate(' + q0.x.toFixed(1) + ' ' + q0.y.toFixed(1) + ')');
+      var ang = Math.atan2(f.y-b.y, f.x-b.x) * 180 / Math.PI;
+      carRot.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ')');
+      carG.setAttribute('opacity', (1 - .55*cl(t, cfg.pop+.1, cfg.pop+.8)).toFixed(2));
+      carPath.style.strokeDashoffset = String(1 - pcar);
+
+      var pop = cl(t, cfg.pop, cfg.pop+.35);
+      var sc = pop<1 ? Math.sin(pop*Math.PI*.5)*(1+.25*Math.sin(pop*Math.PI)) : 1;
+      var m = pt(ref, Lw, pwk), m2 = pt(ref, Lw, Math.min(1, pwk+.01));
+      man.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ' ' + m.y.toFixed(1) + ')');
+      man.setAttribute('opacity', t < cfg.pop ? 0 : 1);
+      var dir = m2.x < m.x - .5 ? -1 : 1;
+      manF.setAttribute('transform', 'scale(' + (dir*1.25*sc).toFixed(3) + ' ' + (1.25*sc).toFixed(3) + ')');
+      var walking = t > cfg.walkStart && t < cfg.walkEnd;
+      var phase = walking ? Math.floor((t - cfg.walkStart)/.2) % 2 : 0;
+      wa.style.display = phase ? 'none' : '';
+      wb.style.display = phase ? '' : 'none';
+
+      bubPop.setAttribute('opacity', (cl(t, cfg.pop+.15, cfg.pop+.45) * (1 - cl(t, cfg.walkStart+.5, cfg.walkStart+1.0))).toFixed(2));
+      trail.setAttribute('d', upto(pwk));
+
+      bubEle.setAttribute('opacity', (cl(t, cfg.walkEnd-.25, cfg.walkEnd) * (1 - cl(t, cfg.elevMid-.05, cfg.elevMid+.2))).toFixed(2));
+      bubDone.setAttribute('opacity', cl(t, cfg.elevMid, cfg.elevMid+.3).toFixed(2));
+      if(chip){
+        chip.setAttribute('opacity', (cl(t, cfg.walkStart+.35, cfg.walkStart+.7) * (1 - cl(t, cfg.walkEnd-.25, cfg.walkEnd))).toFixed(2));
+      }
+      if(cross && cfg.cross && cfg.cross.f){
+        cross.classList.toggle('lit', pwk > cfg.cross.f - cfg.cross.w && pwk < cfg.cross.f + cfg.cross.w);
+        cross.setAttribute('opacity', (0.5 + 0.5*cl(t, cfg.walkStart, cfg.walkStart+.3)*(1-cl(t, cfg.walkEnd-.2, cfg.walkEnd))).toFixed(2));
+      }
+      var pb = cl(t, cfg.walkEnd-.15, cfg.walkEnd+.35);
+      pin.setAttribute('transform', 'translate(' + pinX + ' ' + pinY + ') translate(0 ' + (-Math.sin(pb*Math.PI)*20).toFixed(1) + ')');
+
+      var st = t < cfg.carEnd*.985 ? 0 : (t < cfg.walkStart ? 1 : 2);
+      steps.forEach(function(btn, i){
+        btn.classList.toggle('on', i === st);
+        if(i === st) btn.setAttribute('aria-current','step'); else btn.removeAttribute('aria-current');
+      });
+      panel.classList.toggle('ended', t >= cfg.total - .05);
+    }
+
+    function setPlayUI(on){
+      if(!playBtn) return;
+      playBtn.setAttribute('aria-label', on ? '자동 재생 일시정지' : '자동 재생 시작');
+      var lab = playBtn.querySelector('.js-play-label');
+      if(lab) lab.textContent = on ? '일시정지' : '자동 재생';
+      var pi = playBtn.querySelector('.js-ic-pause');
+      var pl = playBtn.querySelector('.js-ic-play');
+      if(pi) pi.style.display = on ? '' : 'none';
+      if(pl) pl.style.display = on ? 'none' : '';
+    }
+
+    /* 자동 재생: 1 → 2 → 3(도착) → 3초 머묾 → 다시 1 … 무한 반복 */
+    function frame(){
+      var t = ((performance.now() - t0) / 1000) % LOOP;
+      draw(Math.min(t, cfg.total));
+      if(playing) raf = requestAnimationFrame(frame);
+    }
+    function play(fromT){
+      cancelAnimationFrame(raf);
+      t0 = performance.now() - (fromT || 0) * 1000;
+      playing = true; started = true;
+      setPlayUI(true);
+      raf = requestAnimationFrame(frame);
+    }
+    function pause(){
+      if(playing){
+        pausedT = ((performance.now() - t0) / 1000) % LOOP;
+        cancelAnimationFrame(raf);
+        playing = false;
+      }
+      draw(Math.min(pausedT, cfg.total));
+      setPlayUI(false);
+    }
+    /* 단계 버튼: 해당 단계의 대표 장면으로 즉시 이동하고 멈춤 */
+    function jump(t){
+      ensure();
+      cancelAnimationFrame(raf);
+      playing = false;
+      pausedT = t;
+      draw(Math.min(t, cfg.total));
+      setPlayUI(false);
+    }
+    /* 다른 주차장 탭으로 넘어가 약도가 숨겨질 때 반복을 멈춤 */
+    function stop(){
+      cancelAnimationFrame(raf);
+      playing = false; pausedT = 0;
+    }
+    /* 움직임 줄이기: 도착 화면을 정지 상태로 보여 주고, ▶ 자동 재생을 누르면 반복 재생 */
+    function showEnd(){
+      ensure();
+      cancelAnimationFrame(raf);
+      playing = false; pausedT = 0;
+      draw(cfg.total);
+      setPlayUI(false);
+    }
+
+    if(!panel.hidden){
+      ensure();
+      if(reduce){ draw(cfg.total); pausedT = 0; setPlayUI(false); }
+      else { draw(0); setPlayUI(true); /* 약도가 화면에 들어오면 IntersectionObserver가 play(0)로 반복을 시작한다 */ }
+    } else {
+      setPlayUI(!reduce);
+    }
+
+    if(playBtn) playBtn.addEventListener('click', function(){
+      if(playing) pause(); else play(pausedT);
+    });
+    steps.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var i = parseInt(btn.getAttribute('data-stage'), 10) || 0;
+        jump(cfg.seek[i]);
+      });
+    });
+
+    return { play: play, pause: pause, jump: jump, stop: stop, showEnd: showEnd, draw: draw, started: function(){ return started; } };
+  }
+
+  /* ---- 탭 전환 ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = { back: document.getElementById('panel-back'), stream: document.getElementById('panel-stream') };
+  var scenes = { back: Scene('back', panels.back), stream: Scene('stream', panels.stream) };
+
+  function select(lot, focusTab){
+    tabs.forEach(function(tb){
+      var on = tb.getAttribute('data-lot') === lot;
+      tb.setAttribute('aria-selected', on ? 'true' : 'false');
+      tb.tabIndex = on ? 0 : -1;
+      if(on && focusTab) tb.focus();
+    });
+    Object.keys(panels).forEach(function(k){
+      var hide = (k !== lot);
+      if(hide && !panels[k].hidden && scenes[k]) scenes[k].stop();
+      panels[k].hidden = hide;
+    });
+    var sc = scenes[lot];
+    if(!sc) return;
+    /* 접혀 있던 패널을 보이게 했으니 처음부터 다시 반복 재생 (움직임 줄이기면 도착 화면 정지) */
+    requestAnimationFrame(function(){ if(reduce) sc.showEnd(); else sc.play(0); });
+  }
+  tabs.forEach(function(tb){
+    tb.addEventListener('click', function(){ select(tb.getAttribute('data-lot')); });
+    tb.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var i = tabs.indexOf(tb), j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length-1)) % tabs.length;
+      e.preventDefault(); select(tabs[j].getAttribute('data-lot'), true);
+    });
+  });
+
+  /* 처음 열릴 때는 보이는 주차장 하나만 재생: 약도가 화면에 들어오면 시작 */
+  if(!reduce && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var panelEl = en.target.closest ? en.target.closest('.panel') : null;
+        if(!panelEl || panelEl.hidden) return;
+        var lot = panelEl.id === 'panel-stream' ? 'stream' : 'back';
+        var sc = scenes[lot];
+        if(sc && !sc.started()){ sc.play(0); }
+        io.unobserve(en.target);
+      });
+    }, {threshold:.35});
+    var mb = panels.back.querySelector('.mapwrap');
+    if(mb) io.observe(mb);
+  } else if(!reduce){
+    scenes.back && scenes.back.play(0);
+  }
+
+})();
+</script>
+</body>
+</html>
